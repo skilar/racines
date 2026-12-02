@@ -140,7 +140,15 @@ export default function renderEntryHtml(
         }
     }
 
-    for (const slice of entry.data.slices) {
+    // A pull quote repeats words already in the article. On the site it
+    // breaks up the page; in a feed it would only read as the same passage
+    // twice. Drop it before anything counts notes, so the numbering matches.
+    const slices = entry.data.slices.filter(
+        (slice) =>
+            !(slice.slice_type === 'text' && slice.variation === 'pullQuote'),
+    )
+
+    for (const slice of slices) {
         switch (slice.slice_type) {
             case 'image_list': {
                 // Each image carries its own caption, so each gets a figure.
@@ -202,10 +210,9 @@ export default function renderEntryHtml(
                     break
                 }
 
-                // On the site a pull quote is only styling. A feed reader sees
-                // none of that, so give it the markup that carries the meaning.
+                // Someone else's words, so keep the markup that says so.
                 parts.push(
-                    slice.variation === 'pullQuote'
+                    slice.variation === 'blockquote'
                         ? `<blockquote>${text}</blockquote>`
                         : text,
                 )
@@ -214,7 +221,7 @@ export default function renderEntryHtml(
         }
     }
 
-    const notes = collectNotes(entry.data.slices, lang)
+    const notes = collectNotes(slices, lang)
 
     if (notes.length > 0) {
         const items = notes
@@ -233,7 +240,7 @@ export default function renderEntryHtml(
         )
     }
 
-    const sources = entry.data.slices.flatMap((slice) =>
+    const sources = slices.flatMap((slice) =>
         slice.slice_type === 'source_list' ? slice.primary.sources : [],
     )
 

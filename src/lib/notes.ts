@@ -8,7 +8,6 @@ import type {
     RTNode,
     RTTextNode,
     RichTextField,
-    SliceZone,
 } from '@prismicio/client'
 import type { Lang } from '@lib/i18n'
 import type { AnySlice } from '@typez/prismic'
@@ -112,7 +111,7 @@ function toInlineHtml(node: RTTextNode, footnote: RTLabelNode): string {
     })
 }
 
-export function collectNotes(slices: SliceZone<AnySlice>, lang: Lang): Note[] {
+export function collectNotes(slices: readonly AnySlice[], lang: Lang): Note[] {
     const fixer = getFixer(lang)
 
     return slices
