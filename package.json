@@ -21,11 +21,11 @@
     },
     "dependencies": {
         "@astrojs/netlify": "^8.2.14",
-        "@astrojs/rss": "^4.0.19",
-        "@astrojs/sitemap": "^3.7.6",
+        "@astrojs/rss": "^4.0.20",
+        "@astrojs/sitemap": "^3.7.7",
         "@prismicio/client": "^7.23.1",
         "@skilar/jolitypo-ts": "^0.1.0",
-        "astro": "^7.4.13"
+        "astro": "^7.4.14"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
@@ -34,12 +34,12 @@
         "@netlify/edge-functions": "^4.0.2",
         "@prismicio/custom-types-client": "^2.1.0",
         "@prismicio/types": "^0.2.9",
-        "@types/node": "^26.6.6",
+        "@types/node": "^26.6.11",
         "dotenv": "^18.0.10",
         "dotenv-cli": "^11.1.0",
-        "eslint": "^10.15.0",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-astro": "^3.2.1",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-plugin-astro": "^3.2.3",
         "prettier": "^3.10.1",
         "prettier-plugin-astro": "^1.1.2",
         "prismic-ts-codegen": "^0.1.31",
