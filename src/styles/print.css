@@ -1,0 +1,155 @@
+/*
+ * Print styles for essays and notebook posts. Imported only by those page
+ * components, so other pages never load it.
+ *
+ * Deliberately unlayered: component styles are unlayered too, and a layered
+ * rule always loses to them. Bundle order isn't guaranteed, so each override
+ * matches or beats the specificity of the scoped rule it replaces.
+ */
+@media print {
+    @page {
+        margin: 2cm 2.2cm;
+    }
+
+    /*
+     * Every font size and space derives from --baseSize, so one override
+     * rescales the whole system: 9pt base puts body text (--font-size-4) at
+     * 12pt and notes and captions (--font-size-3) at 9pt. The text column is
+     * absolute, not em, so blocks at different sizes keep the same edges;
+     * 12cm holds about 70 characters of body text per line.
+     */
+    :root {
+        --baseSize: 9pt;
+        --width-text: 12cm;
+    }
+
+    body {
+        background: none;
+        display: block;
+        min-height: auto;
+    }
+
+    main.contained {
+        margin-block: 0;
+        padding-inline: 0;
+    }
+
+    /* Site chrome and interactive bits */
+    body > header,
+    body > footer,
+    .skip-to-content-link,
+    #lightbox,
+    .backlink,
+    [data-slice-type='newsletter_signup_form'] {
+        display: none !important;
+    }
+
+    /* Footnote markers: a plain superscript number instead of a popover pill. */
+    .noteRef .noteButton,
+    .noteTip {
+        display: none !important;
+    }
+
+    .noteRef .noteLink {
+        background: none;
+        border-radius: 0;
+        color: inherit;
+        display: inline;
+        font-size: 0.7em;
+        padding: 0;
+        top: auto;
+        vertical-align: super;
+        line-height: 0;
+    }
+
+    /* Text flow */
+    .post {
+        color: var(--color-black);
+    }
+
+    p,
+    li {
+        orphans: 3;
+        widows: 3;
+    }
+
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    /* The narrower print column would otherwise hyphenate the title. */
+    .postMeta h1 {
+        hyphens: manual;
+    }
+
+    .container.isAside,
+    .container.isPullQuote,
+    .authorCallout.authorCallout {
+        break-inside: avoid;
+    }
+
+    /* Images stay with their captions. */
+    .post img {
+        max-height: 60vh;
+        object-fit: contain;
+    }
+
+    .post [data-slice-type='image'],
+    .post [data-slice-type='image_list'],
+    .post > .wrapper {
+        break-inside: avoid;
+    }
+
+    /*
+     * A4's printable width falls just under the 40rem container query, so
+     * horizontal image lists would get the narrow-screen scrolling strip and
+     * clip on paper. Use the wide layout instead: the images share one row in
+     * proportion to their ratios. (Doubled class + [style] outranks the
+     * scoped rule in ImageListRepeatable, which is 0,4,1.)
+     */
+    .post .imageList.imageList:not(.vertical) {
+        overflow: visible;
+
+        > li[style] {
+            flex: var(--ratio, 1) 1 0;
+        }
+    }
+
+    .zoomTrigger.zoomTrigger {
+        border: 0;
+        cursor: auto;
+    }
+
+    /*
+     * Spell out where external links go. On paper the URL marks the link,
+     * so drop the underline (it would also carry over onto the URL).
+     */
+    .post a[href*='://']:not([href*='racinesversailles.com']) {
+        text-decoration: none;
+
+        /* `*=` rather than `^=`: some Prismic hrefs carry leading spaces. */
+        &::after {
+            color: var(--color-grey-11);
+            content: ' (' attr(href) ')';
+            font-size: 0.9em;
+            font-style: normal;
+            hyphens: none;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    /* Room for two-digit note numbers now that the page has no side padding. */
+    .endnotes .backlinkList {
+        margin-left: 1.5em;
+    }
+
+    /* Notebook posts sit on an ivory card on screen; print them as a page. */
+    main.contained > article {
+        background: none;
+        border-block: 0;
+        margin-top: 0;
+        padding: 0;
+    }
+}
