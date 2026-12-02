@@ -1,6 +1,10 @@
 # Changelog
 
-## [v1.5.0](https://github.com/skilar/racines/compare/v1.4.1...v1.5.0)
+## [v1.5.1](https://github.com/skilar/racines/compare/v1.5.0...v1.5.1)
+
+-   Fix blockquotes in RSS feed [`695c694`](https://github.com/skilar/racines/commit/695c6944cec8cb34555ff00d86f021a93cc0aea1)
+
+## [v1.5.0](https://github.com/skilar/racines/compare/v1.4.1...v1.5.0) (2 December 2026)
 
 -   Bump dependencies [`86b2082`](https://github.com/skilar/racines/commit/86b2082e337678f012e9a1ec9ab89476a7978b50)
 -   Add print stylesheet [`eeab27d`](https://github.com/skilar/racines/commit/eeab27dabdbe44a77214810884cb6aa24495b52d)
