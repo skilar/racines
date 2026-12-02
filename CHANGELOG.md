@@ -1,6 +1,11 @@
 # Changelog
 
-## [v1.4.1](https://github.com/skilar/racines/compare/v1.4.0...v1.4.1)
+## [v1.5.0](https://github.com/skilar/racines/compare/v1.4.1...v1.5.0)
+
+-   Bump dependencies [`86b2082`](https://github.com/skilar/racines/commit/86b2082e337678f012e9a1ec9ab89476a7978b50)
+-   Add print stylesheet [`eeab27d`](https://github.com/skilar/racines/commit/eeab27dabdbe44a77214810884cb6aa24495b52d)
+
+## [v1.4.1](https://github.com/skilar/racines/compare/v1.4.0...v1.4.1) (26 November 2026)
 
 -   Add workshop language indicator [`c04a1c2`](https://github.com/skilar/racines/commit/c04a1c2a821565e98fb35af4f9cc2f15cafe8ec7)
 -   Use raw Prismic boolean [`0e63480`](https://github.com/skilar/racines/commit/0e63480467f6f6802e5aac8c4da2d7cd04d8c58b)
