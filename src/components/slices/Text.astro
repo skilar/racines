@@ -117,11 +117,20 @@ const isBlockquote = slice.variation === 'blockquote'
         }
     }
 
-    .isBlockquote .textContents {
-        padding-inline: var(--space-9);
+    .isBlockquote {
+        container: blockquote / inline-size;
+        width: 100%;
 
-        .prose {
-            font-size: var(--font-size-3-sc);
+        .textContents {
+            padding-inline: var(--space-7);
+
+            @container blockquote (width >= 40rem) {
+                padding-inline: var(--space-9);
+            }
+
+            .prose {
+                font-size: var(--font-size-3-sc);
+            }
         }
     }
 
