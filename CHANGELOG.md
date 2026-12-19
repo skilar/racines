@@ -1,6 +1,10 @@
 # Changelog
 
-## [v1.5.2](https://github.com/skilar/racines/compare/v1.5.1...v1.5.2)
+## [v1.5.3](https://github.com/skilar/racines/compare/v1.5.2...v1.5.3)
+
+-   Bump dependencies [`399ee12`](https://github.com/skilar/racines/commit/399ee12b07d6472c5c126cd12ca33a5fe0b1cbf6)
+
+## [v1.5.2](https://github.com/skilar/racines/compare/v1.5.1...v1.5.2) (3 December 2026)
 
 -   Bump dependencies [`769d181`](https://github.com/skilar/racines/commit/769d181b1c4f2b15d884106e19540b65f302ccfd)
 -   Fix blockquote inline padding on mobile [`54865fa`](https://github.com/skilar/racines/commit/54865fa64570d08a01757da2c05ab1b35cf2e5f4)
